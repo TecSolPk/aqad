@@ -3134,9 +3134,16 @@ var qrcode = function() {
       ctx.fillText(String(str == null ? '' : str), x, y);
       return ctx.measureText(String(str == null ? '' : str)).width;
     }
-    function brownText(str, x, y, font, align) {
+    function brownText(str, x, y, font, align, maxWidth) {
       str = String(str == null ? '' : str);
       ctx.font = font;
+      if (maxWidth) {
+        var w0 = ctx.measureText(str).width;
+        if (w0 > maxWidth) {
+          var m = font.match(/(\d+(?:\.\d+)?)px/);
+          if (m) { var ns = Math.max(15, Math.floor(parseFloat(m[1]) * maxWidth / w0)); font = font.replace(m[0], ns + 'px'); ctx.font = font; }
+        }
+      }
       var w = ctx.measureText(str).width;
       if (brown) {
         ctx.fillStyle = '#8a5a4b';
@@ -3199,9 +3206,9 @@ var qrcode = function() {
     if (pattern === 6) {
       text('إنه في يوم ' + (manual.dateAD || '') + ' حرر بين كل من:', right, y, '30px ' + AR, 'right'); y += 65;
       text('السادة /', right, y, '30px ' + AR, 'right');
-      brownText(row.sponsorName, right - 130, y, 'bold 30px ' + AR, 'right'); y += 60;
+      brownText(row.sponsorName, right - 130, y, 'bold 30px ' + AR, 'right', 900); y += 60;
       text('ويمثلها في هذا العقد السيد /', right, y, '30px ' + AR, 'right');
-      brownText(row.sponsorName, right - 380, y, 'bold 30px ' + AR, 'right');
+      brownText(row.sponsorName, right - 380, y, 'bold 30px ' + AR, 'right', 520);
       text('طرف أول', M + 90, y, 'bold 30px ' + AR, 'right'); y += 60;
       text('هوية رقم /', right, y, '30px ' + AR, 'right');
       brownText(row.sponsorId, right - 170, y, 'bold 30px Arial', 'right'); y += 60;
@@ -3226,9 +3233,9 @@ var qrcode = function() {
         ctx.strokeRect(M, y - 38, width, 56);
         ctx.beginPath(); ctx.moveTo(M + width * 0.5, y - 38); ctx.lineTo(M + width * 0.5, y + 18); ctx.stroke();
         text(r[0], right - 14, y, 'bold 28px ' + AR, 'right');
-        brownText(r[1], right - 205, y, 'bold 21px ' + AR, 'right');
+        brownText(r[1], right - 205, y, 'bold 21px ' + AR, 'right', 300);
         text(r[2], M + width * 0.5 - 14, y, 'bold 26px ' + AR, 'right');
-        brownText(r[3], M + 185, y, 'bold 23px ' + AR, 'right');
+        brownText(r[3], M + 185, y, 'bold 23px ' + AR, 'right', 170);
         y += 56;
       });
       y += 45;
@@ -3237,7 +3244,7 @@ var qrcode = function() {
     } else if (pattern === 4) {
       text('بعون الله تم الاتفاق بين كل من:', right, y, '32px ' + AR, 'right'); y += 70;
       text('طرف الأول /', right, y, 'bold 32px ' + AR, 'right');
-      brownText(row.sponsorName, right - 230, y, 'bold 32px ' + AR, 'right'); y += 60;
+      brownText(row.sponsorName, right - 230, y, 'bold 32px ' + AR, 'right', 810); y += 60;
       text('رقم الهوية:', right, y, '32px ' + AR, 'right');
       brownText(row.sponsorId, right - 230, y, 'bold 32px Arial', 'right'); y += 60;
       text('الطرف الثاني /', right, y, 'bold 32px ' + AR, 'right');
@@ -3247,14 +3254,14 @@ var qrcode = function() {
       text('وقد تم الاتفاق على تأشيرة:', right, y, '32px ' + AR, 'right');
       brownText(vp.number, right - 410, y, 'bold 32px Arial', 'right'); y += 60;
       text('بمهنة:', right, y, '32px ' + AR, 'right');
-      brownText('(' + row.profession + ')', right - 130, y, 'bold 32px ' + AR, 'right'); y += 80;
+      brownText('(' + row.profession + ')', right - 130, y, 'bold 32px ' + AR, 'right', 900); y += 80;
     } else if (pattern === 3) {
       text('التأشيرة رقم:', right, y, '32px ' + AR, 'right');
       brownText(vp.number, right - 210, y, 'bold 32px Arial', 'right');
-      text('السجل رقم:', M + 260, y, '32px ' + AR, 'right');
-      brownText(row.sponsorId, M + 240, y, 'bold 32px Arial', 'right'); y += 80;
+      text('السجل رقم:', M + 420, y, '32px ' + AR, 'right');
+      brownText(row.sponsorId, M + 245, y, 'bold 32px Arial', 'right', 230); y += 80;
       text('تم الاتفاق بين:', right, y, '32px ' + AR, 'right'); y += 70;
-      brownText(row.sponsorName, right - 70, y, 'bold 32px ' + AR, 'right');
+      brownText(row.sponsorName, right - 70, y, 'bold 32px ' + AR, 'right', 760);
       text('.1', right, y, '32px Arial', 'right');
       text('(الطرف الأول)', M + 220, y, '30px ' + AR, 'right'); y += 65;
       brownText(row.workerName, right - 70, y, 'bold 32px Arial', 'right');
@@ -3263,7 +3270,7 @@ var qrcode = function() {
       text('وجنسية / باكستان، بموجب جواز السفر رقم:', right, y, '30px ' + AR, 'right');
       brownText(row.passport, right - 560, y, 'bold 30px Arial', 'right'); y += 65;
       text('قبل الطرف الثاني العمل لدى الطرف الأول بمهنة:', right, y, '30px ' + AR, 'right');
-      brownText(row.profession, right - 620, y, 'bold 30px ' + AR, 'right'); y += 85;
+      brownText(row.profession, right - 620, y, 'bold 30px ' + AR, 'right', 430); y += 85;
     } else if (pattern === 1) {
       var rowsEn = [
         ['First Party', row.sponsorName, 'طرف الأول'],
@@ -3275,7 +3282,7 @@ var qrcode = function() {
       ];
       rowsEn.forEach(function (r) {
         text(r[0], M, y, '30px Arial', 'left');
-        brownText(r[1], W / 2 + 160, y, 'bold 30px ' + AR, 'right');
+        brownText(r[1], W / 2 + 160, y, 'bold 30px ' + AR, 'right', 470);
         text(r[2], right, y, '30px ' + AR, 'right');
         y += 58;
       });
@@ -3291,7 +3298,7 @@ var qrcode = function() {
       ];
       rowsAr.forEach(function (r) {
         text(r[0], right, y, 'bold 32px ' + AR, 'right');
-        brownText(r[1], right - 300, y, 'bold 32px ' + AR, 'right');
+        brownText(r[1], right - 300, y, 'bold 32px ' + AR, 'right', 740);
         y += 60;
       });
       y += 25;
