@@ -3191,11 +3191,11 @@ var qrcode = function() {
       ['العنوان :', '---']
     ];
     enFields.forEach(function (f, i) {
-      text(f[0], M, hy + i * hStep, 'bold 23px Arial', 'left');
+      text(f[0], M, hy + i * hStep, 'bold 23px Arial', 'left', '#0b6b4f');
       brownText(f[1], M + 265, hy + i * hStep, '23px ' + AR, 'left', 210);
     });
     arFields.forEach(function (f, i) {
-      text(f[0], 930, hy + i * hStep, 'bold 24px ' + AR, 'right');
+      text(f[0], 930, hy + i * hStep, 'bold 24px ' + AR, 'right', '#0b6b4f');
       brownText(f[1], 700, hy + i * hStep, '21px ' + AR, 'right', 200);
     });
     // Internal QR (office record): encodes this contract's own details so it
@@ -3294,12 +3294,16 @@ var qrcode = function() {
         ['Profession', row.profession, 'المهنة']
       ];
       rowsEn.forEach(function (r) {
-        text(r[0], M, y, '30px Arial', 'left');
-        brownText(r[1], W / 2 + 160, y, 'bold 30px ' + AR, 'right', 470);
-        text(r[2], right, y, '30px ' + AR, 'right');
-        y += 58;
+        ctx.strokeStyle = '#444444'; ctx.lineWidth = 1.2;
+        ctx.strokeRect(M, y - 34, width, 48);
+        ctx.beginPath(); ctx.moveTo(M + 300, y - 34); ctx.lineTo(M + 300, y + 14); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(right - 260, y - 34); ctx.lineTo(right - 260, y + 14); ctx.stroke();
+        text(r[0], M + 12, y, '26px Arial', 'left');
+        brownText(r[1], right - 275, y, 'bold 26px ' + AR, 'right', 470);
+        text(r[2], right - 12, y, '26px ' + AR, 'right');
+        y += 48;
       });
-      y += 30;
+      y += 25;
     } else { // Pattern 2 and 5: Arabic table
       var rowsAr = [
         ['الطرف الأول', row.sponsorName],
@@ -3351,6 +3355,39 @@ var qrcode = function() {
         'كل ما لم يرد به نص في هذا العقد يخضع لأحكام نظام العمل والعمال المعمول به في المملكة العربية السعودية.'
       ];
     }
+    if (pattern === 1 || pattern === 7) {
+      var enClauses = [
+        'The second party has agreed to work with the first party as the profession mentioned above.',
+        'Salary will be SAR ' + salary + ' paid by the employer every month.',
+        'Period of employment contract will be ' + years + ' years (Renewable).',
+        'Place of employment will be The Kingdom of Saudi Arabia (Any City).',
+        'Free bachelor accommodation including water, electricity and gas will be provided by the employer.',
+        'Medical insurance will be provided by the employer.',
+        'Annual paid leave will be 21 days per year.',
+        'The second party is subject to a trial period of three months.',
+        'For all conditions where no provision has been made will be handled as per Saudi Labour Laws.'
+      ];
+      var colW = width / 2 - 25, yAr = y, yEn = y;
+      clauses.forEach(function (c, i) {
+        ctx.font = '21px ' + AR;
+        wrap(ctx, c, colW - 45).forEach(function (ln, li) {
+          text(ln, right - (li === 0 ? 40 : 0), yAr, '21px ' + AR, 'right');
+          if (li === 0) text((i + 1) + '.', right, yAr, '21px Arial', 'right');
+          yAr += 28;
+        });
+        yAr += 10;
+      });
+      enClauses.slice(0, clauses.length).forEach(function (c, i) {
+        ctx.font = '20px Arial';
+        wrap(ctx, c, colW - 40).forEach(function (ln, li) {
+          text(ln, M + (li === 0 ? 38 : 0), yEn, '20px Arial', 'left');
+          if (li === 0) text((i + 1) + '.', M, yEn, '20px Arial', 'left');
+          yEn += 26;
+        });
+        yEn += 10;
+      });
+      y = Math.max(yAr, yEn);
+    } else {
     ctx.font = '25px ' + AR;
     clauses.forEach(function (c, i) {
       var lines = wrap(ctx, c, width - 150);
@@ -3361,6 +3398,7 @@ var qrcode = function() {
       });
       y += 12;
     });
+    }
 
     y = H - 215;
     text('الطرف الأول /', right, y, 'bold 30px ' + AR, 'right');
