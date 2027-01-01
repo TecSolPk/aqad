@@ -205,7 +205,7 @@
     </div>
     <div class="row" style="margin-top:16px">
       <button id="previewPdfBtn" class="secondary" type="button" disabled>Preview first PDF</button>
-      <button id="generatePdfsBtn" type="button" disabled>Generate Aqad PDFs (ZIP)</button>
+      <button id="generatePdfsBtn" type="button" disabled>Generate Aqad PDF</button>
     </div>
   </section>
   </div>
@@ -3338,12 +3338,12 @@ var qrcode = function() {
         'كل ما لم يرد به نص في هذا العقد يخضع لأحكام نظام العمل والعمال المعمول به في المملكة العربية السعودية.'
       ];
     }
-    ctx.font = '29px ' + AR;
+    ctx.font = '27px ' + AR;
     clauses.forEach(function (c, i) {
-      var lines = wrap(ctx, c, width - 60);
+      var lines = wrap(ctx, c, width - 150);
       lines.forEach(function (ln, li) {
-        text(ln, right - (li === 0 ? 45 : 0), y, '29px ' + AR, 'right');
-        if (li === 0) text((i + 1) + '.', right, y, '29px Arial', 'right');
+        text(ln, right - (li === 0 ? 50 : 0), y, '27px ' + AR, 'right');
+        if (li === 0) text((i + 1) + '.', right, y, '27px Arial', 'right');
         y += 44;
       });
       y += 12;
@@ -3352,7 +3352,7 @@ var qrcode = function() {
     y = Math.max(y + 50, H - 260);
     text('الطرف الأول /', right, y, 'bold 30px ' + AR, 'right');
     text('الطرف الثاني /', M + 260, y, 'bold 30px ' + AR, 'right'); y += 60;
-    brownText(row.sponsorName, right, y, 'bold 29px ' + AR, 'right');
+    brownText(row.sponsorName, right, y, 'bold 29px ' + AR, 'right', 540);
     brownText(row.workerName, M, y, 'bold 29px Arial', 'left');
     text('Draft work contract — for chamber attestation', W / 2, H - 55, '22px Arial', 'center', '#888888');
     return canvas;
@@ -3784,9 +3784,11 @@ var qrcode = function() {
         String(rows2[i].workerName || 'WORKER').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'') + '.pdf';
       files.push({name: name, data: bytes});
     }
-    var zip = window.AqadXlsx.zipStore(files);
-    download(new Blob([zip], {type:'application/zip'}), 'Aqad_PDFs_' + stamp() + '.zip');
-    setStatus2('Done: ' + files.length + ' Aqad PDF(s) downloaded in Aqad_PDFs_' + stamp() + '.zip — one PDF per Excel row.');
+    for (var j = 0; j < files.length; j++) {
+      download(new Blob([files[j].data], {type:'application/pdf'}), files[j].name);
+      if (j < files.length - 1) await new Promise(function(r){ setTimeout(r, 600); });
+    }
+    setStatus2('Done: ' + files.length + ' Aqad PDF file(s) downloaded directly (no ZIP) — one PDF per Excel row.');
   });
   render2();
 
