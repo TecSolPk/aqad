@@ -88,7 +88,7 @@
 <body>
 <header>
   <h1>Aqad Software — Excel to PDF</h1>
-  <p>Upload an Excel list and generate Aqad PDFs &nbsp;•&nbsp; 5 patterns &nbsp;•&nbsp; Works offline</p>
+  <p>Upload an Excel list and generate Aqad PDFs &nbsp;•&nbsp; 7 patterns &nbsp;•&nbsp; Works offline</p>
 </header>
 <main>
   <div class="row" style="margin-bottom:12px">
@@ -169,6 +169,8 @@
       <label><input type="radio" name="pattern" value="3">Pattern 3<br><small>السجل / التأشيرة</small></label>
       <label><input type="radio" name="pattern" value="4" checked>Pattern 4<br><small>بعون الله</small></label>
       <label><input type="radio" name="pattern" value="5">Pattern 5<br><small>Generic</small></label>
+      <label><input type="radio" name="pattern" value="6">Pattern 6<br><small>عقد عمل (Arabic paragraphs)</small></label>
+      <label><input type="radio" name="pattern" value="7">Pattern 7<br><small>Terms and Conditions (bilingual table)</small></label>
     </div>
     <div class="step-head"><span class="step-num">2</span> Upload the Excel list for this pattern</div>
     <div class="row" style="margin-top:12px">
@@ -312,7 +314,9 @@
 
   function detectPattern(items, text) {
     var n = normAr(text);
+    if (/Terms and Conditions/i.test(text) && /The second party works/i.test(text)) return 'Pattern 7 — Terms and Conditions (bilingual table)';
     if (/WORK CONTRACT/i.test(text) && /First Party/i.test(text)) return 'Pattern 1 — English Work Contract';
+    if (/This Certification was issued/.test(text)) return 'Pattern 6 — عقد عمل (Arabic paragraphs)';
     if (/بعون الله تم الاتفاق/.test(n) || /عامل فك وربط سفن/.test(n)) return 'Pattern 4 — بعون الله';
     if (/السجل رقم/.test(n) && /التاشير/.test(n)) return 'Pattern 3 — السجل / التأشيرة';
     if (/عقد عمل/.test(n) && (/رقم الهويه/.test(n) || /رقم التاشيره/.test(n))) return 'Pattern 2 — عقد عمل (Arabic table)';
@@ -878,7 +882,45 @@
     text('(عقد عمل)', W / 2, y, 'bold 54px ' + AR, 'center'); y += 60;
     if (pattern === 1) { text('WORK CONTRACT', W / 2, y, 'bold 36px Arial', 'center'); y += 60; }
 
-    if (pattern === 4) {
+    if (pattern === 6) {
+      text('إنه في يوم ' + (manual.dateAD || '') + ' حرر بين كل من:', right, y, '30px ' + AR, 'right'); y += 65;
+      text('السادة /', right, y, '30px ' + AR, 'right');
+      brownText(row.sponsorName, right - 130, y, 'bold 30px ' + AR, 'right'); y += 60;
+      text('ويمثلها في هذا العقد السيد /', right, y, '30px ' + AR, 'right');
+      brownText(row.sponsorName, right - 380, y, 'bold 30px ' + AR, 'right');
+      text('طرف أول', M + 90, y, 'bold 30px ' + AR, 'right'); y += 60;
+      text('هوية رقم /', right, y, '30px ' + AR, 'right');
+      brownText(row.sponsorId, right - 170, y, 'bold 30px Arial', 'right'); y += 60;
+      text('السيد /', right, y, '30px ' + AR, 'right');
+      brownText(row.workerName, right - 120, y, 'bold 30px Arial', 'right'); y += 60;
+      text('جواز رقم /', right, y, '30px ' + AR, 'right');
+      brownText(row.passport, right - 170, y, 'bold 30px Arial', 'right');
+      text('التأشيرة رقم /', M + 430, y, '30px ' + AR, 'right');
+      brownText(vp.number, M + 250, y, 'bold 28px Arial', 'right'); y += 60;
+      text('الجنسية / باكستان', right, y, '30px ' + AR, 'right');
+      text('طرف ثاني', M + 90, y, 'bold 30px ' + AR, 'right'); y += 70;
+      text('أقر الطرفان بأهليتهما القانونية للتصرف والتعاقد واتفقا على ما يلي:', right, y, '30px ' + AR, 'right'); y += 55;
+    } else if (pattern === 7) {
+      var rows7 = [
+        ['الطرف الأول', row.sponsorName, 'الجنسية', 'باكستاني'],
+        ['رقم التأشيرة', vp.number, 'رقم الهوية', row.sponsorId],
+        ['الطرف الثاني', row.workerName, 'رقم جواز السفر', row.passport],
+        ['المهنة', row.profession, 'الراتب الشهري', (manual.salary || '1500') + ' SR']
+      ];
+      rows7.forEach(function (r) {
+        ctx.strokeStyle = '#666666'; ctx.lineWidth = 1.2;
+        ctx.strokeRect(M, y - 38, width, 56);
+        ctx.beginPath(); ctx.moveTo(M + width * 0.5, y - 38); ctx.lineTo(M + width * 0.5, y + 18); ctx.stroke();
+        text(r[0], right - 14, y, 'bold 28px ' + AR, 'right');
+        brownText(r[1], right - 205, y, 'bold 21px ' + AR, 'right');
+        text(r[2], M + width * 0.5 - 14, y, 'bold 26px ' + AR, 'right');
+        brownText(r[3], M + 185, y, 'bold 23px ' + AR, 'right');
+        y += 56;
+      });
+      y += 45;
+      text('الشروط:', right, y, 'bold 30px ' + AR, 'right');
+      text('Terms and Conditions:', M, y, 'bold 28px Arial', 'left'); y += 55;
+    } else if (pattern === 4) {
       text('بعون الله تم الاتفاق بين كل من:', right, y, '32px ' + AR, 'right'); y += 70;
       text('طرف الأول /', right, y, 'bold 32px ' + AR, 'right');
       brownText(row.sponsorName, right - 230, y, 'bold 32px ' + AR, 'right'); y += 60;
@@ -956,6 +998,25 @@
       'فترة التجربة ثلاثة أشهر، ويخضع الطرف الثاني خلالها لنظام العمل السعودي.',
       'في كل ما لم يرد به نص في هذا العقد، يتم التعامل حسب نظام العمل في المملكة العربية السعودية.'
     ];
+    if (pattern === 6) {
+      clauses = [
+        'أولاً: يلتزم الطرف الثاني بموجب هذا العقد بالعمل لدى الطرف الأول بمهنة (' + row.profession + ') وبأي مكان تابع له، على أن تكون الثلاثة شهور الأولى فترة اختبار تحت التجربة.',
+        'ثانياً: يحق للطرف الأول تكليف الطرف الثاني بأداء أي عمل آخر بشرط ألا يتعارض مع قدراته وإمكانياته.',
+        'ثالثاً: مدة هذا العقد (' + years + ') سنة ميلادية تبدأ من تاريخ مباشرة الطرف الثاني للعمل، ويجدد باتفاق الطرفين.',
+        'رابعاً: يدفع الطرف الأول للطرف الثاني راتباً شهرياً قدره (' + salary + ') ريال في نهاية كل شهر، ويوفر له السكن والمواصلات والتأمين الطبي.',
+        'خامساً: يستحق الطرف الثاني إجازة سنوية مدفوعة قدرها (21) يوماً، وتذكرة سفر ذهاب وعودة بعد إتمام مدة العقد.',
+        'سادساً: يخضع هذا العقد لنظام العمل في المملكة العربية السعودية في كل ما لم يرد به نص.'
+      ];
+    } else if (pattern === 7) {
+      clauses = [
+        'يعمل الطرف الثاني لدى الطرف الأول وفق شروط هذا العقد اعتباراً من تاريخ مباشرته للعمل لدى الطرف الأول.',
+        'يخضع الطرف الثاني لفترة تجربة مدتها ثلاثة أشهر تبدأ من تاريخ مباشرة العمل.',
+        'مدة هذا العقد سنتان وتبدأ اعتباراً من مباشرة الطرف الثاني لعمله لدى الطرف الأول.',
+        'يدفع الطرف الأول للطرف الثاني راتباً شهرياً قدره (' + salary + ') ريال في نهاية كل شهر.',
+        'يستحق الطرف الثاني بعد انتهاء كل سنتين إجازة مدفوعة (21) يوماً وتذكرة سفر إلى مدينته.',
+        'كل ما لم يرد به نص في هذا العقد يخضع لأحكام نظام العمل والعمال المعمول به في المملكة العربية السعودية.'
+      ];
+    }
     ctx.font = '29px ' + AR;
     clauses.forEach(function (c, i) {
       var lines = wrap(ctx, c, width - 60);
