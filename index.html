@@ -3131,8 +3131,8 @@ var qrcode = function() {
   function renderContractCanvas(row, manual, pattern) {
     var W = 1240, H = 1754; // A4 @150dpi
     var canvas = document.createElement('canvas');
-    canvas.width = W; canvas.height = H;
-    var ctx = canvas.getContext('2d');
+    canvas.width = W * 2; canvas.height = H * 2;
+    var ctx = canvas.getContext('2d'); ctx.scale(2, 2); // 300dpi: zoom par pixels clear
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#111111';
     var M = 90, right = W - M, width = W - 2 * M;
@@ -3152,7 +3152,7 @@ var qrcode = function() {
         var w0 = ctx.measureText(str).width;
         if (w0 > maxWidth) {
           var m = font.match(/(\d+(?:\.\d+)?)px/);
-          if (m) { var ns = Math.max(15, Math.floor(parseFloat(m[1]) * maxWidth / w0)); font = font.replace(m[0], ns + 'px'); ctx.font = font; }
+          if (m) { var ns = Math.max(11, Math.floor(parseFloat(m[1]) * maxWidth / w0)); font = font.replace(m[0], ns + 'px'); ctx.font = font; }
         }
       }
       var w = ctx.measureText(str).width;
@@ -3173,6 +3173,17 @@ var qrcode = function() {
     var AR = '"Segoe UI", Arial, sans-serif';
     // Header layout matching the original Aqad files: English fields on the
     // left, Arabic fields on the right, QR code at the top right.
+    // Watermark emblem in the middle, same position/size as original layout
+    ctx.save();
+    ctx.translate(W / 2, H / 2 + 60);
+    ctx.strokeStyle = 'rgba(0,140,160,0.20)'; ctx.fillStyle = 'rgba(0,140,160,0.13)'; ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.moveTo(0, -260); ctx.quadraticCurveTo(190, -40, 60, 170); ctx.quadraticCurveTo(10, 60, 0, -260); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-30, -210); ctx.quadraticCurveTo(-210, 10, -90, 170); ctx.quadraticCurveTo(-40, 40, -30, -210); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-260, 210); ctx.quadraticCurveTo(0, 320, 280, 190); ctx.quadraticCurveTo(120, 300, -140, 285); ctx.closePath(); ctx.fill();
+    ctx.font = 'bold 92px ' + AR; ctx.fillStyle = 'rgba(0,140,160,0.16)'; ctx.textAlign = 'center';
+    ctx.fillText('عقد عمل', 0, 430);
+    ctx.font = 'bold 44px Arial'; ctx.fillText('WORK CONTRACT', 0, 495);
+    ctx.restore();
     var hy = 58, hStep = 42;
     var enFields = [
       ['Organization Name :', /^[\x00-\x7F]*$/.test(row.sponsorName||'') ? row.sponsorName : ''],
@@ -3191,12 +3202,12 @@ var qrcode = function() {
       ['العنوان :', '---']
     ];
     enFields.forEach(function (f, i) {
-      text(f[0], M, hy + i * hStep, 'bold 23px Arial', 'left', '#0b6b4f');
-      brownText(f[1], M + 265, hy + i * hStep, '23px ' + AR, 'left', 210);
+      text(f[0], M, hy + i * hStep, 'bold 23px Arial', 'left', '#009b8a');
+      brownText(f[1], M + 265, hy + i * hStep, '23px ' + AR, 'left', 150);
     });
     arFields.forEach(function (f, i) {
-      text(f[0], 930, hy + i * hStep, 'bold 24px ' + AR, 'right', '#0b6b4f');
-      brownText(f[1], 700, hy + i * hStep, '21px ' + AR, 'right', 200);
+      text(f[0], right, hy + i * hStep, 'bold 24px ' + AR, 'right', '#009b8a');
+      brownText(f[1], right - 210, hy + i * hStep, '21px ' + AR, 'right', 150);
     });
     // Internal QR (office record): encodes this contract's own details so it
     // scans to matching information. It is NOT a chamber verification code.
@@ -3204,12 +3215,17 @@ var qrcode = function() {
       if (manual.showQr === false) throw 'qr off';
       var qrText = 'Aqad Draft | ' + (row.workerName||'') + ' | Passport ' + (row.passport||'') + ' | Visa ' + vp.number + ' | Ref ' + (manual.reference||'');
       var qr = global.qrcode(0, 'L'); qr.addData(qrText); qr.make();
-      var count = qr.getModuleCount(), size = 185, cell = size / count;
-      var qx = right - size, qy = 28;
+      var count = qr.getModuleCount(), size = 138, cell = size / count;
+      var qx = W / 2 - size / 2, qy = 62;
       ctx.fillStyle = '#ffffff'; ctx.fillRect(qx - 6, qy - 6, size + 12, size + 12);
       ctx.fillStyle = '#111111';
       for (var r = 0; r < count; r++) for (var c = 0; c < count; c++)
         if (qr.isDark(r, c)) ctx.fillRect(qx + c * cell, qy + r * cell, Math.ceil(cell), Math.ceil(cell));
+      ctx.fillStyle = '#0b8a5f';
+      for (var gi = 0; gi < 3; gi++) { ctx.save(); ctx.translate(W / 2 - 42 + gi * 34, 18); ctx.transform(1, 0, -0.55, 1, 0, 0); ctx.fillRect(0, 0, 20, 34); ctx.restore(); }
+      text('Scan QR to view contract details', W / 2, qy + size + 30, '18px Arial', 'center', '#009b8a');
+      text('This draft was prepared from the Excel list provided.', W / 2, qy + size + 56, '16px Arial', 'center', '#444444');
+      text('Verify all details before chamber attestation.', W / 2, qy + size + 78, '16px Arial', 'center', '#444444');
     } catch (e) {}
     var y = hy + 6 * hStep + 80;
     line(y - 72);
@@ -3221,7 +3237,7 @@ var qrcode = function() {
       text('السادة /', right, y, '30px ' + AR, 'right');
       brownText(row.sponsorName, right - 130, y, 'bold 30px ' + AR, 'right', 900); y += 60;
       text('ويمثلها في هذا العقد السيد /', right, y, '30px ' + AR, 'right');
-      brownText(row.sponsorName, right - 380, y, 'bold 30px ' + AR, 'right', 520);
+      brownText(row.sponsorName, right - 380, y, 'bold 30px ' + AR, 'right', 430);
       text('طرف أول', M + 90, y, 'bold 30px ' + AR, 'right'); y += 60;
       text('هوية رقم /', right, y, '30px ' + AR, 'right');
       brownText(row.sponsorId, right - 170, y, 'bold 30px Arial', 'right'); y += 60;
@@ -3381,20 +3397,20 @@ var qrcode = function() {
         ctx.font = '20px Arial';
         wrap(ctx, c, colW - 40).forEach(function (ln, li) {
           text(ln, M + (li === 0 ? 38 : 0), yEn, '20px Arial', 'left');
-          if (li === 0) text((i + 1) + '.', M, yEn, '20px Arial', 'left');
+          if (li === 0) text(pattern === 1 ? 'abcdefghij'[i] + '.' : (i + 1) + '.', M, yEn, '20px Arial', 'left');
           yEn += 26;
         });
         yEn += 10;
       });
       y = Math.max(yAr, yEn);
     } else {
-    ctx.font = '25px ' + AR;
+    ctx.font = '23px ' + AR;
     clauses.forEach(function (c, i) {
       var lines = wrap(ctx, c, width - 150);
       lines.forEach(function (ln, li) {
-        text(ln, right - (li === 0 ? 50 : 0), y, '25px ' + AR, 'right');
-        if (li === 0) text((i + 1) + '.', right, y, '25px Arial', 'right');
-        y += 38;
+        text(ln, right - (li === 0 ? 50 : 0), y, '23px ' + AR, 'right');
+        if (li === 0) text((i + 1) + '.', right, y, '23px Arial', 'right');
+        y += 34;
       });
       y += 12;
     });
@@ -3405,7 +3421,11 @@ var qrcode = function() {
     text('الطرف الثاني /', M + 260, y, 'bold 30px ' + AR, 'right'); y += 60;
     brownText(row.sponsorName, right, y, 'bold 29px ' + AR, 'right', 540);
     brownText(row.workerName, M, y, 'bold 29px Arial', 'left');
-    text('Draft work contract — for chamber attestation', W / 2, H - 28, '22px Arial', 'center', '#888888');
+    text('Issued By: ____________________', M, H - 78, '21px Arial', 'left', '#009b8a');
+    text('تم بواسطة: ____________________', right, H - 78, '21px ' + AR, 'right', '#009b8a');
+    text('Disclaimer:', M, H - 48, '20px Arial', 'left', '#009b8a');
+    text('تنويه:', right, H - 48, '20px ' + AR, 'right', '#009b8a');
+    text('Draft work contract — for chamber attestation. Any addition or scraping on this document is considered void.', W / 2, H - 18, '19px Arial', 'center', '#666666');
     return canvas;
   }
 
@@ -3454,7 +3474,7 @@ var qrcode = function() {
         blob.arrayBuffer().then(function (buf) {
           resolve(jpegToPdf(new Uint8Array(buf), canvas.width, canvas.height));
         }, reject);
-      }, 'image/jpeg', 0.97);
+      }, 'image/jpeg', 0.98);
     });
   }
 
