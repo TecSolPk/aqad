@@ -3160,46 +3160,48 @@ var qrcode = function() {
       ctx.beginPath(); ctx.moveTo(M, y); ctx.lineTo(right, y); ctx.stroke();
     }
     var AR = '"Segoe UI", Arial, sans-serif';
-    var y = 110;
-    // Yellow manual chamber numbers (typed by user, reference moves forward per PDF)
-    if (manual.membership || manual.reference) {
-      var yy = 62;
-      if (manual.membership) {
-        if (brown) { ctx.fillStyle = '#facc15'; ctx.fillRect(M - 6, yy - 30, 430, 42); }
-        text('Membership Number: ' + manual.membership, M, yy, '24px ' + AR, 'left', '#111111');
-      }
-      if (manual.reference) {
-        if (brown) { ctx.fillStyle = '#facc15'; ctx.fillRect(right - 424, yy - 30, 430, 42); }
-        text('Reference Number: ' + manual.reference, right, yy, '24px ' + AR, 'right', '#111111');
-      }
-    }
-
-
+    // Header layout matching the original Aqad files: English fields on the
+    // left, Arabic fields on the right, QR code at the top right.
+    var hy = 58, hStep = 42;
+    var enFields = [
+      ['Organization Name :', /^[\x00-\x7F]*$/.test(row.sponsorName||'') ? row.sponsorName : ''],
+      ['Unified Number (700) :', row.sponsorId],
+      ['Membership Number :', manual.membership || ''],
+      ['Request Date :', manual.dateAD || ''],
+      ['Reference Number :', manual.reference || ''],
+      ['Address :', '---']
+    ];
+    var arFields = [
+      ['اسم المنشأة :', row.sponsorName],
+      ['الرقم الموحد :', row.sponsorId],
+      ['رقم العضوية :', manual.membership || ''],
+      ['تاريخ الطلب :', hijri ? hijri + ' هـ' : ''],
+      ['الرقم المرجعي :', manual.reference || ''],
+      ['العنوان :', '---']
+    ];
+    enFields.forEach(function (f, i) {
+      text(f[0], M, hy + i * hStep, 'bold 23px Arial', 'left');
+      brownText(f[1], M + 265, hy + i * hStep, '23px ' + AR, 'left', 210);
+    });
+    arFields.forEach(function (f, i) {
+      text(f[0], 930, hy + i * hStep, 'bold 24px ' + AR, 'right');
+      brownText(f[1], 705, hy + i * hStep, '23px ' + AR, 'right', 235);
+    });
     // Internal QR (office record): encodes this contract's own details so it
     // scans to matching information. It is NOT a chamber verification code.
     try {
       if (manual.showQr === false) throw 'qr off';
       var qrText = 'Aqad Draft | ' + (row.workerName||'') + ' | Passport ' + (row.passport||'') + ' | Visa ' + vp.number + ' | Ref ' + (manual.reference||'');
       var qr = global.qrcode(0, 'L'); qr.addData(qrText); qr.make();
-      var count = qr.getModuleCount(), size = 168, cell = size / count;
-      var qx = (W - size) / 2, qy = 8;
+      var count = qr.getModuleCount(), size = 185, cell = size / count;
+      var qx = right - size, qy = 28;
       ctx.fillStyle = '#ffffff'; ctx.fillRect(qx - 6, qy - 6, size + 12, size + 12);
       ctx.fillStyle = '#111111';
       for (var r = 0; r < count; r++) for (var c = 0; c < count; c++)
         if (qr.isDark(r, c)) ctx.fillRect(qx + c * cell, qy + r * cell, Math.ceil(cell), Math.ceil(cell));
     } catch (e) {}
-
-    // Green manual date (top)
-    if (manual.dateAD) {
-      if (brown) { ctx.fillStyle = '#22c55e'; ctx.fillRect(M - 6, y - 32, 300, 44); }
-      text('Date: ' + manual.dateAD, M, y, '28px ' + AR, 'left', brown ? '#ffffff' : '#111111');
-    }
-    if (hijri) {
-      if (brown) { ctx.fillStyle = '#22c55e'; ctx.fillRect(right - 294, y - 32, 300, 44); }
-      text('التاريخ: ' + hijri + ' هـ', right, y, '28px ' + AR, 'right', brown ? '#ffffff' : '#111111');
-    }
-    y += 30; line(y); y += 90;
-
+    var y = hy + 6 * hStep + 55;
+    line(y - 35);
     text('(عقد عمل)', W / 2, y, 'bold 54px ' + AR, 'center'); y += 60;
     if (pattern === 1) { text('WORK CONTRACT', W / 2, y, 'bold 36px Arial', 'center'); y += 60; }
 
@@ -3338,23 +3340,23 @@ var qrcode = function() {
         'كل ما لم يرد به نص في هذا العقد يخضع لأحكام نظام العمل والعمال المعمول به في المملكة العربية السعودية.'
       ];
     }
-    ctx.font = '27px ' + AR;
+    ctx.font = '25px ' + AR;
     clauses.forEach(function (c, i) {
       var lines = wrap(ctx, c, width - 150);
       lines.forEach(function (ln, li) {
-        text(ln, right - (li === 0 ? 50 : 0), y, '27px ' + AR, 'right');
-        if (li === 0) text((i + 1) + '.', right, y, '27px Arial', 'right');
-        y += 44;
+        text(ln, right - (li === 0 ? 50 : 0), y, '25px ' + AR, 'right');
+        if (li === 0) text((i + 1) + '.', right, y, '25px Arial', 'right');
+        y += 38;
       });
       y += 12;
     });
 
-    y = Math.max(y + 50, H - 260);
+    y = H - 240;
     text('الطرف الأول /', right, y, 'bold 30px ' + AR, 'right');
     text('الطرف الثاني /', M + 260, y, 'bold 30px ' + AR, 'right'); y += 60;
     brownText(row.sponsorName, right, y, 'bold 29px ' + AR, 'right', 540);
     brownText(row.workerName, M, y, 'bold 29px Arial', 'left');
-    text('Draft work contract — for chamber attestation', W / 2, H - 55, '22px Arial', 'center', '#888888');
+    text('Draft work contract — for chamber attestation', W / 2, H - 28, '22px Arial', 'center', '#888888');
     return canvas;
   }
 
