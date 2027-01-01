@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#137547">
+<link rel="icon" href="icon-192.png">
 <title>Aqad Software — Excel to PDF</title>
 <style>
   :root{color-scheme:light;--green:#137547;--green2:#0d5c37;--bg:#f4f6f4;--card:#fff;--ink:#1c2420;--muted:#68736c;--line:#dde4de;--amber:#fff3cd;--brown:#f3e2c7;--edited:#d9f2e3;--red:#b3261e}
@@ -88,6 +91,10 @@
   <p>Excel list upload karein &rarr; Aqad PDFs tayyar &nbsp;•&nbsp; 5 PDF patterns &nbsp;•&nbsp; Works offline, files never leave this computer</p>
 </header>
 <main>
+  <div class="row" style="margin-bottom:12px">
+    <button id="installBtn" type="button" hidden>⬇ Install Aqad App on this PC</button>
+    <span class="summary" id="installHint"></span>
+  </div>
   <div class="tabs">
     <button id="tabMode2" class="active" type="button">Excel list &rarr; Aqad PDFs (brown fields auto)</button>
     <button id="tabMode1" type="button">Bonus: PDF &rarr; Excel list</button>
@@ -1339,6 +1346,28 @@
     $('mode1').hidden = true; $('mode2').hidden = false;
     $('tabMode2').classList.add('active'); $('tabMode1').classList.remove('active');
     render2();
+
+  // Installable app (PWA) + offline
+  var deferredInstall = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferredInstall = e;
+    $('installBtn').hidden = false;
+    $('installHint').textContent = 'Install karne se Desktop par Aqad ka icon ban jayega.';
+  });
+  $('installBtn').addEventListener('click', async function(){
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    var choice = await deferredInstall.userChoice;
+    if (choice.outcome === 'accepted') { $('installBtn').hidden = true; $('installHint').textContent = 'Aqad App install ho gaya — Desktop icon se kholein.'; }
+    deferredInstall = null;
+  });
+  window.addEventListener('appinstalled', function(){
+    $('installBtn').hidden = true;
+    $('installHint').textContent = 'Aqad App install ho gaya — Desktop icon se kholein.';
+  });
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
   });
   $('excel2Btn').addEventListener('click', function(){ $('excel2Input').click(); });
   $('excel2Input').addEventListener('change', async function(e){
