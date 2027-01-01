@@ -59,22 +59,22 @@
   .manual input,.manual select{padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:14px;background:#fff;color:#1c2420}
   .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:6px}
   .legend .chip{border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.45}
-  .chip-brown{background:#8a5a4b;color:#fff}
-  .chip-yellow{background:#facc15;color:#3f3200}
-  .chip-green{background:#16a34a;color:#fff}
+  
+  
+  
   .legend .chip b{font-size:16px;display:block;margin-bottom:3px}
   .step-head{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:400;margin:20px 0 4px;color:var(--ink)}
   .step-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-size:15px;flex:none}
-  .step-num.brown{background:#8a5a4b}
-  .field-green input{background:#dcfce7 !important;border:2px solid #16a34a !important;font-weight:400}
-  .field-yellow input{background:#fef9c3 !important;border:2px solid #eab308 !important;font-weight:400}
-  .field-green{color:#14532d;font-weight:400}
-  .field-yellow{color:#713f12;font-weight:400}
-  th.brown-head{background:#8a5a4b !important;color:#fff !important}
-  td.brown-cell{background:#f7ece8}
-  td.brown-cell input{background:#f7ece8;font-weight:400}
-  #excel2Btn{background:#8a5a4b}
-  #generatePdfsBtn{background:#16a34a;font-size:16px;padding:14px 24px}
+  
+  
+  
+  
+  
+  th.brown-head{background:#eef6f1;color:var(--ink)}
+  td.brown-cell{background:#fff}
+  td.brown-cell input{background:#fff;font-weight:400}
+  
+  #generatePdfsBtn{font-size:15px;padding:12px 22px}
   .pattern-cards{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
   .pattern-cards label{border:2px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:14px;color:var(--ink);background:#fff;min-width:180px}
   .pattern-cards label:has(input:checked){border-color:var(--green);background:#eef6f1;font-weight:400}
@@ -133,12 +133,6 @@
       <div class="summary" id="summary">No rows yet.</div>
       <input type="search" id="search" placeholder="Search name / passport / sponsor…">
     </div>
-    <div class="legend" style="margin:12px 0">
-      <span><span class="sw" style="background:#fff"></span>Auto-read from PDF</span>
-      <span><span class="sw" style="background:var(--edited)"></span><span>Green</span> = edited by you</span>
-      <span><span class="sw" style="background:var(--amber)"></span><span>Yellow</span> = missing, please fill</span>
-      <span><span class="sw" style="background:var(--brown)"></span><span>Brown</span> = duplicate, please check</span>
-    </div>
     <div class="tablewrap">
       <table>
         <thead><tr>
@@ -168,9 +162,6 @@
   </div>
   <div id="mode2">
   <section class="card">
-    <div class="summary" style="margin-bottom:6px">
-      Brown fields fill automatically from Excel. Yellow numbers are entered manually and the reference number advances automatically. The green date is editable. These colours are only guides in the software; the generated PDF stays plain.
-    </div>
     <div class="step-head"><span class="step-num">1</span> Select the PDF pattern</div>
     <div class="pattern-cards" id="patternCards">
       <label><input type="radio" name="pattern" value="1">Pattern 1<br><small>English Work Contract</small></label>
@@ -179,26 +170,23 @@
       <label><input type="radio" name="pattern" value="4" checked>Pattern 4<br><small>بعون الله</small></label>
       <label><input type="radio" name="pattern" value="5">Pattern 5<br><small>Generic</small></label>
     </div>
-    <div class="step-head"><span class="step-num brown">2</span> Upload the Excel list for this pattern</div>
+    <div class="step-head"><span class="step-num">2</span> Upload the Excel list for this pattern</div>
     <div class="row" style="margin-top:12px">
       <button id="excel2Btn" type="button">Upload Excel list (one or more files)</button>
       <button id="useRowsBtn" class="secondary" type="button">Use rows from Mode 1</button>
       <input type="file" id="excel2Input" accept=".xlsx" multiple hidden>
       <span class="summary" id="summary2">No Excel rows loaded yet.</span>
     </div>
-    <div class="step-head"><span class="step-num" style="background:#eab308;color:#3f3200">3</span> Enter the yellow numbers and green date</div>
+    <div class="step-head"><span class="step-num">3</span> Enter the numbers and date</div>
     <div class="manual" style="margin-top:14px">
-      <label class="field-green">Date (green, editable)<input type="text" id="manualDate" placeholder="02-11-2026 AD"></label>
-      <label class="field-green">Hijri date (green, editable)<input type="text" id="manualHijri" placeholder="1448/05/21"></label>
-      <label class="field-yellow">Membership No (yellow, manual)<input type="text" id="manualMembership" placeholder="2080..."></label>
-      <label class="field-yellow">Reference No (yellow, advances automatically)<input type="text" id="manualReference" placeholder="6337-139"></label>
-      <label class="field-yellow">Reference increase per PDF (10 to 15)<input type="number" id="manualRefStep" value="10" min="1" style="width:90px"></label>
+      <label >Date<input type="text" id="manualDate" placeholder="02-11-2026 AD"></label>
+      <label >Hijri date<input type="text" id="manualHijri" placeholder="1448/05/21"></label>
+      <label >Membership No<input type="text" id="manualMembership" placeholder="2080..."></label>
+      <label >Reference No<input type="text" id="manualReference" placeholder="6337-139"></label>
+      <label >Reference increase per PDF (10 to 15)<input type="number" id="manualRefStep" value="10" min="1" style="width:90px"></label>
       <label>Salary SAR<input type="number" id="manualSalary" value="1500" style="width:110px"></label>
       <label>Contract years<input type="number" id="manualYears" value="2" style="width:90px"></label>
       <label>City (optional)<input type="text" id="manualCity" placeholder="Any city"></label>
-      <label style="flex-direction:row;align-items:center;gap:7px">
-        <input type="checkbox" id="highlightBrown"> Show guide colours on the PDF (checking only)
-      </label>
     </div>
     <div id="status2" style="font-size:14px;margin-top:12px;min-height:20px"></div>
     <div class="tablewrap" style="margin-top:8px">
@@ -1322,7 +1310,7 @@
       salary: $('manualSalary').value.trim() || '1500',
       years: $('manualYears').value.trim() || '2',
       city: $('manualCity').value.trim() ? ('المملكة العربية السعودية (' + $('manualCity').value.trim() + ')') : '',
-      highlightBrown: $('highlightBrown').checked,
+      highlightBrown: false,
       membership: $('manualMembership').value.trim(),
       reference: $('manualReference').value.trim(),
       referenceStep: parseInt($('manualRefStep').value,10) || 10
