@@ -10,9 +10,9 @@
 <style>
   :root{color-scheme:light;--green:#137547;--green2:#0d5c37;--bg:#f4f6f4;--card:#fff;--ink:#1c2420;--muted:#68736c;--line:#dde4de;--amber:#fff3cd;--brown:#f3e2c7;--edited:#d9f2e3;--red:#b3261e}
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Segoe UI",Calibri,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-  header{background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;padding:22px 28px}
-  header h1{margin:0;font-size:26px}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:#fff;color:var(--ink);padding:18px 28px;border-bottom:1px solid var(--line)}
+  header h1{margin:0;font-size:22px;font-weight:400}
   header p{margin:6px 0 0;opacity:.92;font-size:14px}
   main{max-width:1500px;margin:0 auto;padding:20px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
@@ -21,10 +21,10 @@
   .step b{color:var(--green2)}
   #drop{border:2px dashed #9db8a8;border-radius:14px;padding:34px 18px;text-align:center;background:#fbfdfb;cursor:pointer;transition:.15s}
   #drop.over{border-color:var(--green);background:#eaf6ef}
-  #drop .big{font-size:20px;font-weight:700}
+  #drop .big{font-size:20px;font-weight:400}
   #drop .small{color:var(--muted);margin-top:6px;font-size:14px}
   .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  button{background:var(--green);color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer}
+  button{background:var(--green);color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:14px;font-weight:400;cursor:pointer}
   button:hover{background:var(--green2)}
   button.secondary{background:#fff;color:var(--green2);border:1px solid var(--green)}
   button.danger{background:#fff;color:var(--red);border:1px solid #e3b3b0}
@@ -63,55 +63,55 @@
   .chip-yellow{background:#facc15;color:#3f3200}
   .chip-green{background:#16a34a;color:#fff}
   .legend .chip b{font-size:16px;display:block;margin-bottom:3px}
-  .step-head{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin:20px 0 4px;color:var(--ink)}
+  .step-head{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:400;margin:20px 0 4px;color:var(--ink)}
   .step-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-size:15px;flex:none}
   .step-num.brown{background:#8a5a4b}
-  .field-green input{background:#dcfce7 !important;border:2px solid #16a34a !important;font-weight:700}
-  .field-yellow input{background:#fef9c3 !important;border:2px solid #eab308 !important;font-weight:700}
-  .field-green{color:#14532d;font-weight:700}
-  .field-yellow{color:#713f12;font-weight:700}
+  .field-green input{background:#dcfce7 !important;border:2px solid #16a34a !important;font-weight:400}
+  .field-yellow input{background:#fef9c3 !important;border:2px solid #eab308 !important;font-weight:400}
+  .field-green{color:#14532d;font-weight:400}
+  .field-yellow{color:#713f12;font-weight:400}
   th.brown-head{background:#8a5a4b !important;color:#fff !important}
   td.brown-cell{background:#f7ece8}
-  td.brown-cell input{background:#f7ece8;font-weight:600}
+  td.brown-cell input{background:#f7ece8;font-weight:400}
   #excel2Btn{background:#8a5a4b}
   #generatePdfsBtn{background:#16a34a;font-size:16px;padding:14px 24px}
   .pattern-cards{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
   .pattern-cards label{border:2px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:14px;color:var(--ink);background:#fff;min-width:180px}
-  .pattern-cards label:has(input:checked){border-color:var(--green);background:#eef6f1;font-weight:700}
+  .pattern-cards label:has(input:checked){border-color:var(--green);background:#eef6f1;font-weight:400}
   .pattern-cards input{margin-right:8px;accent-color:var(--green)}
   .brown-note{background:#f7ece8;border:1px solid #e0c8bf;border-radius:10px;padding:12px 14px;font-size:14px}
   .summary b{color:var(--ink)}
   footer{color:var(--muted);font-size:13px;text-align:center;padding:8px 20px 28px}
-  [dir=rtl]{font-family:"Segoe UI",Calibri,Arial,sans-serif}
+  [dir=rtl]{font-family:Arial,Helvetica,sans-serif}
 </style>
 </head>
 <body>
 <header>
   <h1>Aqad Software — Excel to PDF</h1>
-  <p>Excel list upload karein &rarr; Aqad PDFs tayyar &nbsp;•&nbsp; 5 PDF patterns &nbsp;•&nbsp; Works offline, files never leave this computer</p>
+  <p>Upload an Excel list and generate Aqad PDFs &nbsp;•&nbsp; 5 patterns &nbsp;•&nbsp; Works offline</p>
 </header>
 <main>
   <div class="row" style="margin-bottom:12px">
-    <button id="installBtn" type="button" hidden>⬇ Install Aqad App on this PC</button>
+    <button id="installBtn" type="button" hidden>Install Aqad App on this PC</button>
     <span class="summary" id="installHint"></span>
   </div>
   <div class="tabs">
-    <button id="tabMode2" class="active" type="button">Excel list &rarr; Aqad PDFs (brown fields auto)</button>
+    <button id="tabMode2" class="active" type="button">Excel list to Aqad PDFs</button>
     <button id="tabMode1" type="button">Bonus: PDF &rarr; Excel list</button>
   </div>
   <div id="mode1" hidden>
   <section class="card">
     <div class="steps">
-      <div class="step"><b>Step 1 —</b> Drop Aqad PDF files below (one or many at a time).</div>
-      <div class="step"><b>Step 2 —</b> Check the list. Every cell is editable — click and type to fix anything.</div>
-      <div class="step"><b>Step 3 —</b> Download the Excel file in the same format as your Aqad list.</div>
+      <div class="step"><span>Step 1 —</span> Drop Aqad PDF files below (one or many at a time).</div>
+      <div class="step"><span>Step 2 —</span> Check the list. Every cell is editable — click and type to fix anything.</div>
+      <div class="step"><span>Step 3 —</span> Download the Excel file in the same format as your Aqad list.</div>
     </div>
   </section>
 
   <section class="card">
     <div id="drop" tabindex="0">
-      <div class="big">📄 Drop Aqad PDF files here</div>
-      <div class="small">or click to select PDF files &nbsp;•&nbsp; آپ یہاں عقد کی PDF فائلیں ڈالیں</div>
+      <div class="big">Drop Aqad PDF files here</div>
+      <div class="small">or click to select PDF files</div>
     </div>
     <input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple hidden>
     <input type="file" id="folderInput" accept="application/pdf,.pdf" webkitdirectory hidden>
@@ -135,9 +135,9 @@
     </div>
     <div class="legend" style="margin:12px 0">
       <span><span class="sw" style="background:#fff"></span>Auto-read from PDF</span>
-      <span><span class="sw" style="background:var(--edited)"></span><b>Green</b> = edited by you</span>
-      <span><span class="sw" style="background:var(--amber)"></span><b>Yellow</b> = missing, please fill</span>
-      <span><span class="sw" style="background:var(--brown)"></span><b>Brown</b> = duplicate, please check</span>
+      <span><span class="sw" style="background:var(--edited)"></span><span>Green</span> = edited by you</span>
+      <span><span class="sw" style="background:var(--amber)"></span><span>Yellow</span> = missing, please fill</span>
+      <span><span class="sw" style="background:var(--brown)"></span><span>Brown</span> = duplicate, please check</span>
     </div>
     <div class="tablewrap">
       <table>
@@ -157,7 +157,7 @@
     </div>
     <datalist id="professions"></datalist>
     <div class="row" style="margin-top:16px">
-      <button id="downloadBtn" type="button" disabled>⬇ Download Excel list</button>
+      <button id="downloadBtn" type="button" disabled>Download Excel list</button>
       <button id="csvBtn" class="secondary" type="button" disabled>Download CSV</button>
       <button id="addRowBtn" class="secondary" type="button">+ Add empty row</button>
       <button id="renumberBtn" class="secondary" type="button">Renumber serials</button>
@@ -168,12 +168,10 @@
   </div>
   <div id="mode2">
   <section class="card">
-    <div class="legend">
-      <div class="chip chip-brown"><b>🟤 BROWN — Auto edit from Excel</b>Sponsor name, sponsor ID, worker name, passport, visa, profession. Ye Excel se khud PDF mein replace hote hain.</div>
-      <div class="chip chip-yellow"><b>🟡 YELLOW — Manual number, aagay hota jayega</b>Membership No + Reference No aap likhenge. Reference har agli PDF mein +1 aagay.</div>
-      <div class="chip chip-green"><b>🟢 GREEN — Editable date</b>Date aap apni marzi se change kar sakte hain. Baqi sab waisa hi rahega.</div>
+    <div class="summary" style="margin-bottom:6px">
+      Brown fields fill automatically from Excel. Yellow numbers are entered manually and the reference number advances automatically. The green date is editable. These colours are only guides in the software; the generated PDF stays plain.
     </div>
-    <div class="step-head"><span class="step-num">1</span> PDF ka pattern choose karein</div>
+    <div class="step-head"><span class="step-num">1</span> Select the PDF pattern</div>
     <div class="pattern-cards" id="patternCards">
       <label><input type="radio" name="pattern" value="1">Pattern 1<br><small>English Work Contract</small></label>
       <label><input type="radio" name="pattern" value="2">Pattern 2<br><small>عقد عمل (Arabic table)</small></label>
@@ -181,25 +179,25 @@
       <label><input type="radio" name="pattern" value="4" checked>Pattern 4<br><small>بعون الله</small></label>
       <label><input type="radio" name="pattern" value="5">Pattern 5<br><small>Generic</small></label>
     </div>
-    <div class="step-head"><span class="step-num brown">2</span> Isi pattern par Excel list upload karein <small style="font-weight:600;color:#8a5a4b">(brown fields auto edit honge)</small></div>
+    <div class="step-head"><span class="step-num brown">2</span> Upload the Excel list for this pattern</div>
     <div class="row" style="margin-top:12px">
-      <button id="excel2Btn" type="button">🟤 Upload Excel list on this pattern…</button>
+      <button id="excel2Btn" type="button">Upload Excel list (one or more files)</button>
       <button id="useRowsBtn" class="secondary" type="button">Use rows from Mode 1</button>
-      <input type="file" id="excel2Input" accept=".xlsx" hidden>
+      <input type="file" id="excel2Input" accept=".xlsx" multiple hidden>
       <span class="summary" id="summary2">No Excel rows loaded yet.</span>
     </div>
-    <div class="step-head"><span class="step-num" style="background:#eab308;color:#3f3200">3</span> Yellow number + green date bharein</div>
+    <div class="step-head"><span class="step-num" style="background:#eab308;color:#3f3200">3</span> Enter the yellow numbers and green date</div>
     <div class="manual" style="margin-top:14px">
-      <label class="field-green">🟢 Date (green, editable)<input type="text" id="manualDate" placeholder="02-11-2026 AD"></label>
-      <label class="field-green">🟢 Hijri date (editable)<input type="text" id="manualHijri" placeholder="1448/05/21"></label>
-      <label class="field-yellow">🟡 Membership No (yellow, manual)<input type="text" id="manualMembership" placeholder="2080..."></label>
-      <label class="field-yellow">🟡 Reference No (yellow, +1 each PDF)<input type="text" id="manualReference" placeholder="6337-139"></label>
-      <label class="field-yellow">🟡 Reference kitna aagay har PDF mein<input type="number" id="manualRefStep" value="1" min="1" style="width:90px"></label>
+      <label class="field-green">Date (green, editable)<input type="text" id="manualDate" placeholder="02-11-2026 AD"></label>
+      <label class="field-green">Hijri date (green, editable)<input type="text" id="manualHijri" placeholder="1448/05/21"></label>
+      <label class="field-yellow">Membership No (yellow, manual)<input type="text" id="manualMembership" placeholder="2080..."></label>
+      <label class="field-yellow">Reference No (yellow, advances automatically)<input type="text" id="manualReference" placeholder="6337-139"></label>
+      <label class="field-yellow">Reference increase per PDF (10 to 15)<input type="number" id="manualRefStep" value="10" min="1" style="width:90px"></label>
       <label>Salary SAR<input type="number" id="manualSalary" value="1500" style="width:110px"></label>
       <label>Contract years<input type="number" id="manualYears" value="2" style="width:90px"></label>
       <label>City (optional)<input type="text" id="manualCity" placeholder="Any city"></label>
       <label style="flex-direction:row;align-items:center;gap:7px">
-        <input type="checkbox" id="highlightBrown"> Show highlight colours — brown / yellow / green (checking only)
+        <input type="checkbox" id="highlightBrown"> Show guide colours on the PDF (checking only)
       </label>
     </div>
     <div id="status2" style="font-size:14px;margin-top:12px;min-height:20px"></div>
@@ -216,7 +214,7 @@
     </div>
     <div class="row" style="margin-top:16px">
       <button id="previewPdfBtn" class="secondary" type="button" disabled>Preview first PDF</button>
-      <button id="generatePdfsBtn" type="button" disabled>⬇ Generate Aqad PDFs (ZIP)</button>
+      <button id="generatePdfsBtn" type="button" disabled>Generate Aqad PDFs (ZIP)</button>
     </div>
   </section>
   </div>
@@ -1150,7 +1148,7 @@
       return FIELDS.some(function(f){ return !String(r[f]||'').trim(); });
     }).length;
     $('summary').innerHTML = rows.length
-      ? '<b>' + rows.length + '</b> row(s) in list' + (missing ? ' &nbsp;•&nbsp; <b>' + missing + '</b> row(s) with yellow missing fields' : ' &nbsp;•&nbsp; all fields filled ✓')
+      ? '<span>' + rows.length + '</span> row(s) in list' + (missing ? ' &nbsp;•&nbsp; <span>' + missing + '</span> row(s) with yellow missing fields' : ' &nbsp;•&nbsp; all fields filled ✓')
       : 'No rows yet.';
     $('downloadBtn').disabled = !rows.length;
     $('csvBtn').disabled = !rows.length;
@@ -1309,10 +1307,10 @@
       tbody.appendChild(tr);
     });
     if (!rows2.length) {
-      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#68736c;padding:28px">Load an Excel list above — brown fields will fill into the pattern automatically.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#68736c;padding:28px">Upload an Excel list above. One PDF will be generated for each row.</td></tr>';
     }
     $('summary2').innerHTML = rows2.length
-      ? '<b>' + rows2.length + '</b> Excel row(s) loaded — one Aqad PDF will be made per row.'
+      ? '<span>' + rows2.length + '</span> Excel row(s) loaded. The same number of PDFs will be generated.'
       : 'No Excel rows loaded yet.';
     $('previewPdfBtn').disabled = !rows2.length;
     $('generatePdfsBtn').disabled = !rows2.length;
@@ -1327,7 +1325,7 @@
       highlightBrown: $('highlightBrown').checked,
       membership: $('manualMembership').value.trim(),
       reference: $('manualReference').value.trim(),
-      referenceStep: parseInt($('manualRefStep').value,10) || 1
+      referenceStep: parseInt($('manualRefStep').value,10) || 10
     };
   }
   function referenceFor(base, index, step){
@@ -1352,18 +1350,18 @@
   window.addEventListener('beforeinstallprompt', function(e){
     e.preventDefault(); deferredInstall = e;
     $('installBtn').hidden = false;
-    $('installHint').textContent = 'Install karne se Desktop par Aqad ka icon ban jayega.';
+    $('installHint').textContent = 'Install to add an Aqad icon to your Desktop.';
   });
   $('installBtn').addEventListener('click', async function(){
     if (!deferredInstall) return;
     deferredInstall.prompt();
     var choice = await deferredInstall.userChoice;
-    if (choice.outcome === 'accepted') { $('installBtn').hidden = true; $('installHint').textContent = 'Aqad App install ho gaya — Desktop icon se kholein.'; }
+    if (choice.outcome === 'accepted') { $('installBtn').hidden = true; $('installHint').textContent = 'Aqad App installed. Open it from the Desktop icon.'; }
     deferredInstall = null;
   });
   window.addEventListener('appinstalled', function(){
     $('installBtn').hidden = true;
-    $('installHint').textContent = 'Aqad App install ho gaya — Desktop icon se kholein.';
+    $('installHint').textContent = 'Aqad App installed. Open it from the Desktop icon.';
   });
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     navigator.serviceWorker.register('sw.js').catch(function(){});
@@ -1371,13 +1369,17 @@
   });
   $('excel2Btn').addEventListener('click', function(){ $('excel2Input').click(); });
   $('excel2Input').addEventListener('change', async function(e){
-    var file = e.target.files[0]; e.target.value = '';
-    if (!file) return;
+    var files = Array.from(e.target.files || []); e.target.value = '';
+    if (!files.length) return;
     try {
-      var buf = new Uint8Array(await file.arrayBuffer());
-      rows2 = await window.AqadXlsx.readAqadWorkbook(buf);
-      setStatus2(rows2.length ? 'Loaded ' + rows2.length + ' row(s) from ' + file.name + '. Select the pattern, check the manual date, then Generate.'
-                               : 'No Aqad rows found in that Excel file.');
+      rows2 = [];
+      for (var fi = 0; fi < files.length; fi++) {
+        var buf = new Uint8Array(await files[fi].arrayBuffer());
+        var part = await window.AqadXlsx.readAqadWorkbook(buf);
+        rows2 = rows2.concat(part);
+      }
+      setStatus2(rows2.length ? 'Loaded ' + rows2.length + ' row(s) from ' + files.length + ' Excel file(s). ' + rows2.length + ' PDF(s) will be generated, one per row.'
+                               : 'No Aqad rows found in those Excel files.');
       render2();
     } catch(err) { setStatus2('Could not read that Excel file: ' + err.message); }
   });
@@ -1407,13 +1409,13 @@
       var mv = Object.assign({}, manual, {reference: referenceFor(manual.reference, i, manual.referenceStep)});
       var canvas = window.AqadPdfGen.renderContractCanvas(rows2[i], mv, pattern);
       var bytes = await window.AqadPdfGen.canvasToPdfBytes(canvas);
-      var name = String(rows2[i].serial || (i+1)) + '_' +
+      var name = (i+1) + '_' + String(rows2[i].serial || (i+1)) + '_' +
         String(rows2[i].workerName || 'WORKER').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'') + '.pdf';
       files.push({name: name, data: bytes});
     }
     var zip = window.AqadXlsx.zipStore(files);
     download(new Blob([zip], {type:'application/zip'}), 'Aqad_PDFs_' + stamp() + '.zip');
-    setStatus2('Done: ' + files.length + ' Aqad PDF(s) downloaded in Aqad_PDFs_' + stamp() + '.zip — one PDF per Excel row, brown fields replaced automatically.');
+    setStatus2('Done: ' + files.length + ' Aqad PDF(s) downloaded in Aqad_PDFs_' + stamp() + '.zip — one PDF per Excel row.');
   });
   render2();
 
