@@ -3196,7 +3196,7 @@ var qrcode = function() {
     });
     arFields.forEach(function (f, i) {
       text(f[0], 930, hy + i * hStep, 'bold 24px ' + AR, 'right');
-      brownText(f[1], 705, hy + i * hStep, '23px ' + AR, 'right', 235);
+      brownText(f[1], 700, hy + i * hStep, '21px ' + AR, 'right', 200);
     });
     // Internal QR (office record): encodes this contract's own details so it
     // scans to matching information. It is NOT a chamber verification code.
@@ -3211,8 +3211,8 @@ var qrcode = function() {
       for (var r = 0; r < count; r++) for (var c = 0; c < count; c++)
         if (qr.isDark(r, c)) ctx.fillRect(qx + c * cell, qy + r * cell, Math.ceil(cell), Math.ceil(cell));
     } catch (e) {}
-    var y = hy + 6 * hStep + 55;
-    line(y - 35);
+    var y = hy + 6 * hStep + 80;
+    line(y - 72);
     text('(عقد عمل)', W / 2, y, 'bold 54px ' + AR, 'center'); y += 60;
     if (pattern === 1) { text('WORK CONTRACT', W / 2, y, 'bold 36px Arial', 'center'); y += 60; }
 
@@ -3362,7 +3362,7 @@ var qrcode = function() {
       y += 12;
     });
 
-    y = H - 240;
+    y = H - 215;
     text('الطرف الأول /', right, y, 'bold 30px ' + AR, 'right');
     text('الطرف الثاني /', M + 260, y, 'bold 30px ' + AR, 'right'); y += 60;
     brownText(row.sponsorName, right, y, 'bold 29px ' + AR, 'right', 540);
